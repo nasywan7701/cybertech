@@ -238,31 +238,186 @@
       border-top-color: var(--color-success);
     }
 
-    /* Pyramid Layers for Defense in Depth */
+    /* ===================================================================
+       PIRAMIDA PERTAHANAN BERLAPIS (LAYERED DEFENSE)
+       Stepped Tiered Pyramid Architecture
+       =================================================================== */
     .pyramid-container {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      max-width: 700px;
+      align-items: center;
+      gap: 0.85rem;
+      max-width: 760px;
       margin: 0 auto;
+      position: relative;
+      padding: 1rem 0;
+    }
+
+    /* Siluet Segitiga Piramida di Latar Belakang */
+    .pyramid-container::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      height: calc(100% - 30px);
+      background: linear-gradient(180deg, rgba(245, 165, 36, 0.08) 0%, rgba(0, 180, 216, 0.05) 35%, rgba(43, 182, 115, 0.04) 70%, rgba(229, 72, 77, 0.06) 100%);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    /* Puncak Piramida (Apex Header) */
+    .pyramid-apex {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 0.35rem;
+    }
+
+    .pyramid-apex-triangle {
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 18px solid #F5A524;
+      filter: drop-shadow(0 0 8px rgba(245, 165, 36, 0.7));
+    }
+
+    .pyramid-apex-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #F5A524;
+      background: rgba(245, 165, 36, 0.15);
+      border: 1px solid rgba(245, 165, 36, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 8px rgba(245, 165, 36, 0.2);
     }
 
     .pyramid-layer {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
       border-radius: var(--radius-md);
       padding: 1rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
-    .pyramid-layer:hover {
-      background: rgba(0, 180, 216, 0.25);
+    /* Tingkat 4 (Puncak - Inti Aset) */
+    .pyramid-layer.layer-4 {
+      width: 66%;
+      border-color: rgba(245, 165, 36, 0.45);
+      background: linear-gradient(135deg, rgba(245, 165, 36, 0.18) 0%, rgba(15, 30, 55, 0.9) 100%);
+      border-radius: 18px 18px 8px 8px;
+    }
+
+    .pyramid-layer.layer-4:hover,
+    .pyramid-layer.layer-4.active {
+      border-color: #F5A524;
+      background: linear-gradient(135deg, rgba(245, 165, 36, 0.28) 0%, rgba(15, 30, 55, 0.95) 100%);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(245, 165, 36, 0.35);
+    }
+
+    /* Tingkat 3 (Host & Endpoint Protection) */
+    .pyramid-layer.layer-3 {
+      width: 78%;
+      border-color: rgba(0, 180, 216, 0.4);
+      background: linear-gradient(135deg, rgba(0, 180, 216, 0.16) 0%, rgba(15, 30, 55, 0.9) 100%);
+      border-radius: 8px;
+    }
+
+    .pyramid-layer.layer-3:hover,
+    .pyramid-layer.layer-3.active {
       border-color: #00B4D8;
-      transform: scale(1.02);
+      background: linear-gradient(135deg, rgba(0, 180, 216, 0.26) 0%, rgba(15, 30, 55, 0.95) 100%);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0, 180, 216, 0.35);
+    }
+
+    /* Tingkat 2 (Jaringan Internal & Transit) */
+    .pyramid-layer.layer-2 {
+      width: 89%;
+      border-color: rgba(43, 182, 115, 0.4);
+      background: linear-gradient(135deg, rgba(43, 182, 115, 0.16) 0%, rgba(15, 30, 55, 0.9) 100%);
+      border-radius: 8px;
+    }
+
+    .pyramid-layer.layer-2:hover,
+    .pyramid-layer.layer-2.active {
+      border-color: #2BB673;
+      background: linear-gradient(135deg, rgba(43, 182, 115, 0.26) 0%, rgba(15, 30, 55, 0.95) 100%);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(43, 182, 115, 0.35);
+    }
+
+    /* Tingkat 1 (Alas Fondasi - Perimeter Luar) */
+    .pyramid-layer.layer-1 {
+      width: 100%;
+      border-color: rgba(229, 72, 77, 0.4);
+      background: linear-gradient(135deg, rgba(229, 72, 77, 0.16) 0%, rgba(15, 30, 55, 0.9) 100%);
+      border-radius: 8px 8px 18px 18px;
+    }
+
+    .pyramid-layer.layer-1:hover,
+    .pyramid-layer.layer-1.active {
+      border-color: #E5484D;
+      background: linear-gradient(135deg, rgba(229, 72, 77, 0.26) 0%, rgba(15, 30, 55, 0.95) 100%);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(229, 72, 77, 0.35);
+    }
+
+    /* Label Alas Piramida */
+    .pyramid-base-indicator {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pyramid-layer-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .pyramid-layer.layer-4 { width: 85%; padding: 0.85rem 1rem; }
+      .pyramid-layer.layer-3 { width: 90%; padding: 0.85rem 1rem; }
+      .pyramid-layer.layer-2 { width: 95%; padding: 0.85rem 1rem; }
+      .pyramid-layer.layer-1 { width: 100%; padding: 0.85rem 1rem; }
+      .pyramid-layer-badge { display: none; }
     }
 
     /* Toggle Simulation Bar */
@@ -467,68 +622,76 @@
             </p>
 
             <div class="pyramid-container">
-              <div class="pyramid-layer" onclick="showLayerDetail('identitas')">
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(245,165,36,0.15);color:#F5A524;flex-shrink:0;">
+              <!-- Puncak Piramida (Apex Capstone) -->
+              <div class="pyramid-apex">
+                <div class="pyramid-apex-triangle"></div>
+                <div class="pyramid-apex-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 2 22 22 22"/></svg>
+                  Puncak Piramida: Inti Aset Data
+                </div>
+              </div>
+
+              <!-- Lapisan 4: Puncak (Identitas & Akses) -->
+              <div class="pyramid-layer layer-4" data-layer="identitas" onclick="showLayerDetail('identitas')">
+                <div style="display: flex; align-items: center; gap: 1rem; min-width: 0;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(245,165,36,0.18);color:#F5A524;flex-shrink:0;">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
                   </span>
-                  <div>
-                    <strong style="color: #ffffff; font-size: 1.05rem;">Lapisan 4: Identitas & Akses Pengguna (Data &
-                      Identity)</strong>
-                    <div style="font-size: 0.8rem; color: #94a3b8;">Autentikasi 2FA/MFA, Hak Akses RBAC, & Enkripsi
-                      Database</div>
+                  <div style="min-width: 0;">
+                    <strong style="color: #ffffff; font-size: 1rem; display: block;">Lapisan 4: Identitas & Akses Pengguna (Data & Identity)</strong>
+                    <div style="font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Autentikasi 2FA/MFA, Hak Akses RBAC, & Enkripsi DB</div>
                   </div>
                 </div>
-                <span class="badge" style="color: #F5A524;">Inti
-                  Aset</span>
+                <span class="pyramid-layer-badge" style="background: rgba(245,165,36,0.18); border: 1px solid rgba(245,165,36,0.45); color: #F5A524;">Inti Aset</span>
               </div>
 
-              <div class="pyramid-layer" onclick="showLayerDetail('endpoint')">
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(0,180,216,0.15);color:#00B4D8;flex-shrink:0;">
+              <!-- Lapisan 3: Perangkat Klien / Host -->
+              <div class="pyramid-layer layer-3" data-layer="endpoint" onclick="showLayerDetail('endpoint')">
+                <div style="display: flex; align-items: center; gap: 1rem; min-width: 0;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(0,180,216,0.18);color:#00B4D8;flex-shrink:0;">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                   </span>
-                  <div>
-                    <strong style="color: #ffffff; font-size: 1.05rem;">Lapisan 3: Perangkat Klien / Host (Endpoint
-                      Protection)</strong>
-                    <div style="font-size: 0.8rem; color: #94a3b8;">Antivirus Residen, Endpoint Detection & Response
-                      (EDR), Patch Update</div>
+                  <div style="min-width: 0;">
+                    <strong style="color: #ffffff; font-size: 1rem; display: block;">Lapisan 3: Perangkat Klien / Host (Endpoint Protection)</strong>
+                    <div style="font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Antivirus Residen, Endpoint Detection (EDR), Patching</div>
                   </div>
                 </div>
-                <span class="badge" style="color: #00B4D8;">Host
-                  Security</span>
+                <span class="pyramid-layer-badge" style="background: rgba(0,180,216,0.18); border: 1px solid rgba(0,180,216,0.45); color: #00B4D8;">Host Security</span>
               </div>
 
-              <div class="pyramid-layer" onclick="showLayerDetail('internal')">
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(43,182,115,0.15);color:#2BB673;flex-shrink:0;">
+              <!-- Lapisan 2: Jaringan Internal & Transit -->
+              <div class="pyramid-layer layer-2" data-layer="internal" onclick="showLayerDetail('internal')">
+                <div style="display: flex; align-items: center; gap: 1rem; min-width: 0;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(43,182,115,0.18);color:#2BB673;flex-shrink:0;">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                   </span>
-                  <div>
-                    <strong style="color: #ffffff; font-size: 1.05rem;">Lapisan 2: Jaringan Internal (Internal Network &
-                      Transit)</strong>
-                    <div style="font-size: 0.8rem; color: #94a3b8;">VPN Tunnel, Segmentasi VLAN Jaringan, Enkripsi
-                      TLS/SSL</div>
+                  <div style="min-width: 0;">
+                    <strong style="color: #ffffff; font-size: 1rem; display: block;">Lapisan 2: Jaringan Internal (Internal Network & Transit)</strong>
+                    <div style="font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">VPN Tunnel, Segmentasi VLAN, Enkripsi TLS/SSL</div>
                   </div>
                 </div>
-                <span class="badge" style="color: #2BB673;">Transit
-                  Secure</span>
+                <span class="pyramid-layer-badge" style="background: rgba(43,182,115,0.18); border: 1px solid rgba(43,182,115,0.45); color: #2BB673;">Transit Secure</span>
               </div>
 
-              <div class="pyramid-layer" onclick="showLayerDetail('perimeter')">
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(229,72,77,0.15);color:#E5484D;flex-shrink:0;">
+              <!-- Lapisan 1: Garis Depan Perimeter (Alas Fondasi) -->
+              <div class="pyramid-layer layer-1" data-layer="perimeter" onclick="showLayerDetail('perimeter')">
+                <div style="display: flex; align-items: center; gap: 1rem; min-width: 0;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(229,72,77,0.18);color:#E5484D;flex-shrink:0;">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="8" y1="9" x2="8" y2="15"/><line x1="16" y1="9" x2="16" y2="15"/><line x1="12" y1="15" x2="12" y2="21"/></svg>
                   </span>
-                  <div>
-                    <strong style="color: #ffffff; font-size: 1.05rem;">Lapisan 1: Garis Depan Perimeter (Perimeter
-                      Defense)</strong>
-                    <div style="font-size: 0.8rem; color: #94a3b8;">Hardware Firewall, NAT, Anti-DDoS Appliance,
-                      Demilitarized Zone (DMZ)</div>
+                  <div style="min-width: 0;">
+                    <strong style="color: #ffffff; font-size: 1rem; display: block;">Lapisan 1: Garis Depan Perimeter (Perimeter Defense)</strong>
+                    <div style="font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Hardware Firewall, NAT Filtering, Anti-DDoS Appliance, DMZ</div>
                   </div>
                 </div>
-                <span class="badge" style="color: #E5484D;">Gerbang
-                  Luar</span>
+                <span class="pyramid-layer-badge" style="background: rgba(229,72,77,0.18); border: 1px solid rgba(229,72,77,0.45); color: #E5484D;">Gerbang Luar</span>
+              </div>
+
+              <!-- Label Alas / Fondasi -->
+              <div class="pyramid-base-indicator">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>Fondasi Alas Piramida: Garis Pertahanan Terluar</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
               </div>
             </div>
           </div>
@@ -1019,29 +1182,38 @@
           identitas: {
             icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
             title: 'Lapisan 4: Identitas & Akses Pengguna (Data & Identity)',
-            desc: 'Lapisan ini melindungi data sensitif seperti nilai siswa, database sekolah, dan kredensial server. Menggunakan autentikasi multifaktor (2FA), hak akses terbatas (Least Privilege), dan enkripsi database AES-256.'
+            desc: 'Lapisan ini melindungi data sensitif seperti nilai siswa, database sekolah, dan kredensial server. Menggunakan autentikasi multifaktor (2FA), hak akses terbatas (Least Privilege), dan enkripsi database AES-256.',
+            color: '#F5A524'
           },
           endpoint: {
             icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
             title: 'Lapisan 3: Perangkat Klien / Host (Endpoint Security)',
-            desc: 'Lapisan ini berada di laptop guru, PC lab, dan server lokal. Antivirus bekerja secara real-time memindai file, mencegah injeksi trojan, memblokir ransomware, dan memastikan sistem operasi selalu mendapatkan update patch.'
+            desc: 'Lapisan ini berada di laptop guru, PC lab, dan server lokal. Antivirus bekerja secara real-time memindai file, mencegah injeksi trojan, memblokir ransomware, dan memastikan sistem operasi selalu mendapatkan update patch.',
+            color: '#00B4D8'
           },
           internal: {
             icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BB673" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
             title: 'Lapisan 2: Jaringan Internal & Transit Data',
-            desc: 'Lapisan ini mengatur bagaimana paket data mengalir di dalam kabel LAN dan Wi-Fi sekolah. Menerapkan pemisahan segmen VLAN (VLAN Guru terpisah dari VLAN Siswa) dan enkripsi VPN untuk akses jarak jauh.'
+            desc: 'Lapisan ini mengatur bagaimana paket data mengalir di dalam kabel LAN dan Wi-Fi sekolah. Menerapkan pemisahan segmen VLAN (VLAN Guru terpisah dari VLAN Siswa) dan enkripsi VPN untuk akses jarak jauh.',
+            color: '#2BB673'
           },
           perimeter: {
             icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="8" y1="9" x2="8" y2="15"/><line x1="16" y1="9" x2="16" y2="15"/><line x1="12" y1="15" x2="12" y2="21"/></svg>',
             title: 'Lapisan 1: Garis Depan Perimeter (Perimeter Defense)',
-            desc: 'Dinding pertahanan pertama yang berhadapan langsung dengan internet publik. Terdiri dari Hardware Firewall dan router filtering untuk memblokir botnet DDoS, port berbahaya (seperti port 23), dan serangan scanning liar.'
+            desc: 'Dinding pertahanan pertama yang berhadapan langsung dengan internet publik. Terdiri dari Hardware Firewall dan router filtering untuk memblokir botnet DDoS, port berbahaya (seperti port 23), dan serangan scanning liar.',
+            color: '#E5484D'
           }
         };
 
         if (details[layerKey]) {
           titleEl.innerHTML = details[layerKey].icon + ' <span>' + details[layerKey].title + '</span>';
           descEl.innerHTML = details[layerKey].desc;
-          box.style.borderLeftColor = 'var(--color-success)';
+          box.style.borderLeftColor = details[layerKey].color || 'var(--color-success)';
+
+          // Beri tanda highlight aktif pada lapisan piramida yang sedang dipilih
+          document.querySelectorAll('.pyramid-layer').forEach(l => l.classList.remove('active'));
+          const selected = document.querySelector(`.pyramid-layer[data-layer="${layerKey}"]`);
+          if (selected) selected.classList.add('active');
         }
       };
 
