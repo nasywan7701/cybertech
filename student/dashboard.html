@@ -244,6 +244,7 @@
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/utils.js"></script>
   <script src="js/student-common.js"></script>
+  <script src="js/module-common.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const currentUser = window.Auth.getCurrentUser();
@@ -301,14 +302,18 @@
           bar.classList.add('progress-bar-success');
           btn.textContent = 'Pelajari Ulang';
           btn.className = 'btn btn-outline btn-block';
+          btn.href = `module${mId}-material.html?review=1`;
         } else if (modProg.percentage > 0) {
           badge.className = 'badge badge-info';
-          badge.textContent = 'Sedang Dipelajari';
+          badge.textContent = 'Lanjutkan Belajar';
           btn.textContent = 'Lanjutkan Belajar';
+          const resumeInfo = window.ModuleHelper ? window.ModuleHelper.getResumeInfo(mId, modProg) : null;
+          btn.href = resumeInfo ? resumeInfo.url : `module${mId}-material.html`;
         } else {
           badge.className = 'badge badge-secondary';
           badge.textContent = 'Belum Dimulai';
           btn.textContent = 'Mulai Belajar';
+          btn.href = `module${mId}-material.html`;
         }
       });
 

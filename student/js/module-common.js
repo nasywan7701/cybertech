@@ -134,6 +134,140 @@ window.ModuleHelper = {
   },
 
   /**
+   * Mengembalikan objek informasi tahap aktif / terjauh yang sedang ditempuh siswa pada modul ini.
+   * Digunakan agar ketika modul dibuka kembali, siswa langsung diarahkan ke tahap terakhir pencapaiannya.
+   */
+  getResumeInfo(moduleId, prog = null) {
+    const mId = String(moduleId);
+    const p = prog || this.getModuleProgress(mId);
+    const order = this._stepOrderByModule[mId] || ['material', 'video', 'activity', 'quiz'];
+    const routes = this._stageRoutes[mId] || this._stageRoutes['1'];
+
+    // 1. Jika belum ada progres (0%), mulai dari tahap paling awal (Materi)
+    if (!p || (!p.materialRead && !p.videoWatched && !p.activityDone && p.quizScore === null && !p.completed)) {
+      const initialStage = order[0] || 'material';
+      return {
+        stage: initialStage,
+        url: routes[initialStage].url,
+        label: routes[initialStage].label,
+        isNew: true,
+        isCompleted: false
+      };
+    }
+
+    // 2. Jika modul sudah 100% tuntas (lulus KKM)
+    const isCompleted = Boolean(p.completed || (p.quizScore !== null && p.quizScore >= 75));
+    if (isCompleted) {
+      return {
+        stage: 'completed',
+        url: routes['material'].url + (routes['material'].url.includes('?') ? '&' : '?') + 'review=1',
+        label: 'Selesai (Pelajari Ulang)',
+        isNew: false,
+        isCompleted: true
+      };
+    }
+
+    // 3. Cari tahap prasyarat pertama dalam urutan alur yang BELUM diselesaikan siswa
+    for (let i = 0; i < order.length; i++) {
+      const stageName = order[i];
+      if (!this.isStageComplete(mId, stageName, p)) {
+        const route = routes[stageName] || routes['material'];
+        return {
+          stage: stageName,
+          url: route.url,
+          label: route.label,
+          isNew: false,
+          isCompleted: false
+        };
+      }
+    }
+
+    // 4. Jika seluruh materi & aktivitas tuntas tetapi kuis belum lulus
+    const quizRoute = routes['quiz'] || { url: `quiz.html?module=${mId}`, label: 'Evaluasi' };
+    return {
+      stage: 'quiz',
+      url: quizRoute.url,
+      label: quizRoute.label,
+      isNew: false,
+      isCompleted: false
+    };
+  },
+
+  /**
+   * Mengembalikan URL tahap terakhir siswa pada modul tertentu
+   */
+  getResumeUrl(moduleId, prog = null) {
+    return this.getResumeInfo(moduleId, prog).url;
+  },
+
+  /**
+   * Pengalihan otomatis saat modul dibuka kembali:
+   * Jika siswa membuka halaman tahap materi awal padahal progres terakhirnya sudah berada
+   * di tahap selanjutnya (infografis, animasi, studi kasus, atau evaluasi),
+   * otomatis alihkan langsung ke tahap tersebut, kecuali jika siswa secara sengaja membuka
+   * mode peninjauan (?review=1) atau role pengguna adalah guru.
+   */
+  autoRedirectToResumeStage(moduleId, currentStage) {
+    const user = window.Auth ? window.Auth.getCurrentUser() : null;
+    if (user && user.role === 'guru') return false;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('review') === '1' || params.get('review') === 'true' || params.has('locked_msg')) {
+      return false; // Siswa sengaja meninjau materi atau baru saja dialihkan karena penguncian
+    }
+
+    const mId = String(moduleId);
+    const resume = this.getResumeInfo(mId);
+
+    // Jangan alihkan jika modul belum dimulai atau sudah selesai penuh
+    if (resume.isNew || resume.isCompleted) return false;
+
+    const normalizedCurrent = (mId === '1' && currentStage === 'video') ? 'material' : currentStage;
+    const normalizedResume = (mId === '1' && resume.stage === 'video') ? 'material' : resume.stage;
+
+    // Alihkan jika siswa membuka halaman materi awal, padahal sudah memiliki progres lanjutan
+    if (normalizedCurrent === 'material' && normalizedResume !== 'material') {
+      window.location.replace(resume.url);
+      return true;
+    }
+
+    return false;
+  },
+
+  /**
+   * Tampilkan banner informasi mode peninjauan materi jika siswa membuka kembali tahap terdahulu
+   */
+  renderReviewBanner(moduleId, currentStage) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('review') !== '1' && params.get('review') !== 'true') return;
+
+    const resume = this.getResumeInfo(moduleId);
+    if (resume.isCompleted || resume.isNew) return;
+
+    const container = document.querySelector('.app-main .container, .app-main');
+    if (!container || document.getElementById('reviewModeBanner')) return;
+
+    const banner = document.createElement('div');
+    banner.id = 'reviewModeBanner';
+    banner.style.cssText = 'background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #2563eb; border-radius: var(--radius-md, 8px); padding: 0.85rem 1.25rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05));';
+    banner.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.25rem;">📖</span>
+        <div>
+          <strong style="color: #1e40af; font-size: 0.92rem;">Mode Peninjauan Materi</strong>
+          <div style="font-size: 0.82rem; color: #1e3a8a;">Anda sedang membaca kembali tahap ini. Tahap aktif progres Anda saat ini adalah: <strong>${resume.label}</strong>.</div>
+        </div>
+      </div>
+      <a href="${resume.url}" class="btn btn-sm btn-primary" style="white-space: nowrap; font-size: 0.82rem; padding: 0.45rem 0.85rem; display: inline-flex; align-items: center; gap: 4px;">
+        <span>Lanjut ke ${resume.label}</span> &rarr;
+      </a>
+    `;
+
+    const firstCard = container.querySelector('.card, .material-panel') || container.firstChild;
+    container.insertBefore(banner, firstCard);
+  },
+
+  /**
    * Identifikasi stage target dari href atau posisi stepper
    */
   _inferStageFromEl(el) {
@@ -204,6 +338,14 @@ window.ModuleHelper = {
         item.classList.add('completed');
         item.title = 'Tahap sudah diselesaikan';
         item.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${baseLabel}</span>`;
+        // Pastikan tautan tahap yang telah selesai menyertakan review=1 agar siswa dapat meninjau tanpa dialihkan
+        if (item.tagName === 'A' && item.getAttribute('href')) {
+          const rawHref = item.getAttribute('href');
+          if (!rawHref.includes('review=1')) {
+            const sep = rawHref.includes('?') ? '&' : '?';
+            item.setAttribute('href', rawHref + sep + 'review=1');
+          }
+        }
       } else {
         item.title = `Buka ${baseLabel}`;
         item.textContent = baseLabel;
@@ -271,11 +413,17 @@ window.ModuleHelper = {
       window.history.replaceState({}, '', newUrl);
     }
 
+    // Auto-redirect jika modul dibuka kembali dan siswa sudah memiliki progres lanjutan
+    if (this.autoRedirectToResumeStage(moduleId, currentStage)) {
+      return false;
+    }
+
     if (!this.enforceStepAccess(moduleId, currentStage)) {
       return false;
     }
 
     this.refreshStepper(moduleId, currentStage);
+    this.renderReviewBanner(moduleId, currentStage);
     return true;
   },
 
