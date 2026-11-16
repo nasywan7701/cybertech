@@ -274,10 +274,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     prevBtn.disabled = currentIndex === 0;
-    if (currentIndex === totalQuestions - 1) {
+    const isLastQuestion = currentIndex === totalQuestions - 1;
+    if (isLastQuestion) {
       nextBtn.style.display = 'none';
+      submitBtn.style.display = 'inline-flex';
     } else {
       nextBtn.style.display = 'inline-flex';
+      submitBtn.style.display = 'none';
     }
 
     renderPalette();
