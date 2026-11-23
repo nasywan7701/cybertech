@@ -509,3 +509,180 @@ a.btn.btn-step-locked {
   }
 }
 
+/* ===================================================================
+   Komponen Pengayaan & Variasi Materi Pembelajaran (Mitos, Glosarium, Phishing)
+   =================================================================== */
+
+/* Glosarium Tooltip Interaktif */
+.glossary-term {
+  border-bottom: 1.5px dashed #0284c7;
+  cursor: help;
+  position: relative;
+  display: inline-block;
+  color: #0369a1;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.glossary-term:hover {
+  color: #0284c7;
+  background-color: #f0f9ff;
+  border-radius: 3px;
+}
+
+.glossary-term .glossary-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  width: 260px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  text-align: left;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  position: absolute;
+  z-index: 100;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  font-weight: normal;
+  line-height: 1.45;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.glossary-term .glossary-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+
+.glossary-term:hover .glossary-tooltip,
+.glossary-term:focus .glossary-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Kotak Interaktif Mitos vs Fakta */
+.myth-fact-box {
+  background: linear-gradient(135deg, #fdf4ff 0%, #f5f3ff 100%);
+  border: 1px solid #e9d5ff;
+  border-left: 5px solid #a855f7;
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.myth-fact-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #7e22ce;
+  margin-bottom: 0.75rem;
+}
+
+.myth-item, .fact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.myth-item:last-child, .fact-item:last-child {
+  margin-bottom: 0;
+}
+
+.myth-badge {
+  background: #fee2e2;
+  color: #dc2626;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.fact-badge {
+  background: #dcfce7;
+  color: #16a34a;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Visual Bedah Email Phishing */
+.phishing-preview-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 1.25rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.phishing-header {
+  background: #f1f5f9;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+}
+
+.phishing-header-row {
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.phishing-body {
+  padding: 1.15rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.phishing-badge-warning {
+  display: inline-block;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-left: 0.35rem;
+}
+
+/* Kotak Pengayaan Tahukah Kamu */
+.enrichment-box {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-left: 5px solid #0d9488;
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  margin: 1.5rem 0;
+}
+
+.enrichment-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #0f766e;
+  font-size: 0.95rem;
+  margin-bottom: 0.45rem;
+}
+

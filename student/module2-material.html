@@ -264,44 +264,94 @@
           </div>
         </div>
 
-        <h3>C. Perbandingan Solusi Keamanan dalam Praktik Nyata</h3>
+        <!-- 2. Panduan Praktis: Password Lemah vs. Kuat -->
+        <div style="margin-top: 1.75rem; margin-bottom: 1.5rem;">
+          <h4 style="color: var(--color-primary); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Panduan Praktis: Ketahanan Password Lemah vs. Kuat
+          </h4>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 20%;">Kategori</th>
+                  <th style="width: 30%;">Contoh Password</th>
+                  <th style="width: 50%;">Alasan &amp; Estimasi Waktu Pembobolan (<em>Brute Force</em>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-danger">Sangat Lemah</span></td>
+                  <td><code>12345678</code> / <code>admin123</code></td>
+                  <td>Pola umum dan kata kamus. Bisa dibobol program otomatis dalam <strong>kurang dari 1 detik</strong>.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-warning">Sedang</span></td>
+                  <td><code>Sekolah2026</code></td>
+                  <td>Memakai huruf besar dan angka, tapi masih mudah ditebak jika peretas tahu biodata pengguna. Bisa dibobol dalam <strong>beberapa jam–hari</strong>.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-success">Kuat</span></td>
+                  <td><code>Tkj#L4b-Aman!26</code></td>
+                  <td>Minimal 12 karakter, campuran huruf besar, kecil, angka, dan simbol acak. Butuh <strong>ratusan tahun</strong> untuk dibobol secara paksa.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>C. Kelebihan &amp; Keterbatasan 4 Sistem Keamanan</h3>
+        <p>
+          Memahami keunggulan dan batas kemampuan setiap teknologi adalah kunci dalam merekomendasikan solusi yang tepat sasaran pada studi kasus:
+        </p>
         <div class="table-responsive" style="margin-top: 1rem;">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Sistem Keamanan</th>
-                <th>Titik Perlindungan</th>
-                <th>Ancaman Utama yang Diatasi</th>
-                <th>Keterbatasan Solusi</th>
+                <th style="width: 20%;">Sistem Keamanan</th>
+                <th style="width: 40%;">Kelebihan Utama</th>
+                <th style="width: 40%;">Keterbatasan yang Perlu Diwaspadai</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Antivirus</strong></td>
-                <td>Perangkat Klien / Server (Endpoint)</td>
-                <td>Virus, Worm, Trojan, Ransomware file</td>
-                <td>Tidak dapat mengenkripsi paket jaringan</td>
+                <td>Efektif mendeteksi dan mengkarantina virus maupun worm secara lokal.</td>
+                <td>Kurang efektif jika jarang <em>update</em> database <span class="glossary-term" tabindex="0">signature<span class="glossary-tooltip"><strong>Signature:</strong> Pola kode unik atau 'sidik jari' milik malware tertentu yang disimpan di database antivirus untuk mendeteksi ancaman.</span></span> dan tidak bisa mencegah penipuan phishing manual.</td>
               </tr>
               <tr>
                 <td><strong>Firewall</strong></td>
-                <td>Gerbang Jaringan (Perimeter)</td>
-                <td>Port scanning, akses tidak sah, DDoS flood</td>
-                <td>Tidak memeriksa isi email penipuan (phishing)</td>
+                <td>Menyaring akses keluar-masuk jaringan secara otomatis sesuai aturan port.</td>
+                <td>Tidak memeriksa isi file yang sudah terlanjur diunduh pengguna lewat jalur yang diizinkan.</td>
               </tr>
               <tr>
                 <td><strong>VPN</strong></td>
-                <td>Saluran Transmisi Data (Tunneling)</td>
-                <td>Penyadapan (Sniffing) di jaringan publik</td>
-                <td>Tidak mencegah infeksi virus jika pengguna mendownload malware</td>
+                <td><span class="glossary-term" tabindex="0">Mengenkripsi<span class="glossary-tooltip"><strong>Enkripsi:</strong> Proses mengacak data asli menjadi kode rahasia agar tidak bisa dibaca oleh pihak yang tidak memiliki kuncinya.</span></span> data di jaringan publik sehingga aman dari penyadapan (<em>sniffing</em>).</td>
+                <td>Bisa sedikit memperlambat kecepatan internet; VPN gratis yang tidak jelas asal-usulnya berisiko menjual data pengguna.</td>
               </tr>
               <tr>
-                <td><strong>Autentikasi 2FA</strong></td>
-                <td>Akses Identitas Akun (Identity)</td>
-                <td>Pencurian password, brute force login</td>
-                <td>Tidak memfilter lalu lintas paket jaringan</td>
+                <td><strong>Autentikasi (2FA)</strong></td>
+                <td>Akun tetap aman meski kata sandi bocor karena butuh verifikasi kedua (seperti OTP).</td>
+                <td>Membutuhkan perangkat tambahan (ponsel/token); proses <em>login</em> menjadi sedikit lebih lama.</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- 4. Mitos vs. Fakta (Modul 2) -->
+        <div class="myth-fact-box">
+          <div class="myth-fact-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            Mitos vs. Fakta Sistem Keamanan Jaringan (Modul 2)
+          </div>
+          <div class="myth-item">
+            <span class="myth-badge">MITOS</span>
+            <span style="color: #991b1b;"><em>"Kalau sudah pasang antivirus berbayar, akun media sosial dan email pasti aman dari peretasan."</em></span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-badge">FAKTA</span>
+            <span style="color: #166534;">Antivirus melindungi perangkat dari malware, tetapi tidak bisa mencegah akun diretas jika kata sandi terlalu mudah ditebak atau kamu tidak sengaja mengetikkannya di situs <em>phishing</em>.</span>
+          </div>
         </div>
 
         <!-- Bottom Action Area -->

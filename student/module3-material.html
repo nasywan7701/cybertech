@@ -200,10 +200,22 @@
           Tiga fungsi esensial firewall pada sistem administrasi jaringan:
         </p>
         <ul>
-          <li><strong>Menyaring Lalu Lintas Paket (Packet Filtering):</strong> Menganalisis parameter header data untuk memastikan hanya paket resmi yang diizinkan lewat.</li>
-          <li><strong>Memblokir Port Berisiko (Port Blocking):</strong> Menutup akses port layanan yang tidak digunakan atau rentan eksploitasi peretas (misal: port Telnet 23).</li>
-          <li><strong>Mencegah Serangan Banjir (Denial of Service):</strong> Mendeteksi lonjakan volume permintaan abnormal dan secara otomatis menjatuhkan (*drop*) paket penyerang.</li>
+          <li><strong>Menyaring Lalu Lintas Paket (Packet Filtering):</strong> Menganalisis parameter header data untuk memastikan hanya <span class="glossary-term" tabindex="0">paket data<span class="glossary-tooltip"><strong>Paket Data:</strong> Potongan-potongan kecil data yang dikirimkan melalui jaringan komputer.</span></span> resmi yang diizinkan lewat.</li>
+          <li><strong>Memblokir Port Berisiko (Port Blocking):</strong> Menutup akses <span class="glossary-term" tabindex="0">port<span class="glossary-tooltip"><strong>Port:</strong> Nomor "pintu virtual" pada komputer atau server yang menentukan layanan/aplikasi apa yang sedang diakses (misalnya port 443 khusus untuk web HTTPS).</span></span> layanan yang tidak digunakan atau rentan eksploitasi peretas (misal: port Telnet 23).</li>
+          <li><strong>Mencegah Serangan Banjir (Denial of Service):</strong> Mendeteksi lonjakan volume permintaan abnormal dan secara otomatis menjatuhkan (<em>drop</em>) paket penyerang.</li>
         </ul>
+
+        <!-- 1. Contoh Nyata Perangkat Firewall -->
+        <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.15rem 1.25rem; margin: 1.25rem 0;">
+          <h4 style="color: var(--color-primary); font-size: 1rem; margin-top: 0; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            Contoh Nyata Perangkat &amp; Aplikasi Firewall:
+          </h4>
+          <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem; line-height: 1.6;">
+            <li><strong>Firewall pada Host (Berbasis Software):</strong> Contoh nyata di komputer sehari-hari adalah <strong>Windows Defender Firewall</strong> (Windows) atau <strong>UFW / iptables</strong> (Linux). Bertugas melindungi satu perangkat komputer dari program jahat lokal.</li>
+            <li><strong>Firewall pada Server atau Jaringan (Berbasis Hardware/Router):</strong> Contoh nyata yang sering ditemui di lab TJKT dan industri adalah <strong>Firewall pada Router MikroTik</strong>, <strong>Cisco ASA</strong>, atau <strong>Fortinet</strong>. Bertugas memfilter lalu lintas seluruh komputer di sekolah.</li>
+          </ul>
+        </div>
 
         <!-- Animasi Visual Alur Lalu Lintas Jaringan (PRD Seksi 3 & Layar 7) -->
         <div class="firewall-flow-diagram">
@@ -258,18 +270,19 @@
 
         <h3>B. Mekanisme Penyaringan Paket Data (Packet Filtering)</h3>
         <p>
-          Pada tingkat penyaringan paket (*Packet Filtering Firewall*), firewall memeriksa informasi yang terdapat pada layer 3 (*Network*) dan layer 4 (*Transport*) model OSI:
+          Pada tingkat penyaringan paket (<em>Packet Filtering Firewall</em>), firewall memeriksa informasi yang terdapat pada layer 3 (<em>Network</em>) dan layer 4 (<em>Transport</em>) model OSI:
         </p>
         <ol>
           <li><strong>IP Asal (Source IP):</strong> Alamat komputer pengirim paket data.</li>
           <li><strong>IP Tujuan (Destination IP):</strong> Alamat komputer atau server yang dituju.</li>
           <li><strong>Protokol Komunikasi:</strong> Protokol transport yang digunakan (TCP, UDP, atau ICMP).</li>
-          <li><strong>Nomor Port Layanan:</strong>
+          <li><strong>Nomor Port Layanan &amp; Protokol Umum:</strong>
             <ul>
               <li><strong>Port 80 (HTTP):</strong> Layanan browsing website tanpa enkripsi standar.</li>
-              <li><strong>Port 443 (HTTPS):</strong> Layanan browsing website aman berenkripsi SSL/TLS.</li>
-              <li><strong>Port 23 (Telnet):</strong> Layanan remote login jadul tanpa enkripsi teks (sangat berbahaya).</li>
+              <li><strong>Port 443 (HTTPS):</strong> Layanan browsing website aman ber<span class="glossary-term" tabindex="0">enkripsi<span class="glossary-tooltip"><strong>Enkripsi:</strong> Proses mengacak data asli menjadi kode rahasia agar tidak bisa dibaca oleh pihak yang tidak memiliki kuncinya.</span></span> SSL/TLS.</li>
               <li><strong>Port 22 (SSH):</strong> Layanan remote login terenkripsi aman sebagai pengganti Telnet.</li>
+              <li><strong>Port 23 (Telnet):</strong> Protokol untuk mengakses perangkat jaringan atau server dari jarak jauh berbasis teks (<em>command line</em>). <strong>Catatan Penting:</strong> Telnet <strong>tidak aman</strong> karena mengirim seluruh data—termasuk username dan password—dalam bentuk teks biasa (<span class="glossary-term" tabindex="0">plain text<span class="glossary-tooltip"><strong>Plain Text:</strong> Data atau teks asli yang dikirim apa adanya tanpa diacak/dienkripsi, sehingga mudah dibaca jika disadap.</span></span>) tanpa enkripsi. Karena mudah disadap, trafik Telnet <strong>sebaiknya diblokir (Block)</strong> dan diganti dengan <strong>SSH (Port 22)</strong> yang sudah terenkripsi.</li>
+              <li><strong>Port 3389 (RDP - Remote Desktop Protocol):</strong> Protokol untuk mengendalikan desktop Windows dari jarak jauh via tampilan grafis (GUI).</li>
             </ul>
           </li>
         </ol>
@@ -311,6 +324,89 @@
             <p style="font-size: 0.9rem; line-height: 1.5; margin: 0;">
               Firewall menghentikan dan membuang paket data di gerbang perimeter tanpa meneruskannya ke server. Diterapkan untuk port berbahaya (Telnet port 23) atau banjir paket serangan DDoS.
             </p>
+          </div>
+        </div>
+
+        <!-- 3. Visualisasi Tabel Aturan Firewall (Rule Table) -->
+        <div style="margin-top: 1.75rem; margin-bottom: 1.5rem;">
+          <h4 style="color: var(--color-primary); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"></path><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path></svg>
+            Visualisasi Tabel Kebijakan Aturan Firewall (<em>Rule Table</em>)
+          </h4>
+          <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">
+            Di bawah ini adalah contoh susunan aturan urutan (<em>chain</em>) firewall nyata yang sering diterapkan pada router laboratorium sekolah:
+          </p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 5%;">No</th>
+                  <th style="width: 18%;">Alamat Sumber</th>
+                  <th style="width: 22%;">Alamat Tujuan</th>
+                  <th style="width: 17%;">Port / Protokol</th>
+                  <th style="width: 12%;">Aksi</th>
+                  <th style="width: 26%;">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>Semua (<em>Any</em>)</td>
+                  <td>Server Web Sekolah</td>
+                  <td><code>443 (HTTPS)</code></td>
+                  <td><span class="badge badge-success">Allow</span></td>
+                  <td>Mengizinkan siswa &amp; guru mengakses web sekolah secara aman.</td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td>Jaringan Luar (<em>Internet</em>)</td>
+                  <td>Komputer Lab</td>
+                  <td><code>3389 (RDP)</code></td>
+                  <td><span class="badge badge-danger">Block</span></td>
+                  <td>Mencegah pihak luar mengambil alih kendali komputer lab.</td>
+                </tr>
+                <tr>
+                  <td><strong>3</strong></td>
+                  <td>IP Khusus Admin</td>
+                  <td>Server Sekolah</td>
+                  <td><code>22 (SSH)</code></td>
+                  <td><span class="badge badge-success">Allow</span></td>
+                  <td>Hanya admin yang boleh meremot server secara terenkripsi.</td>
+                </tr>
+                <tr>
+                  <td><strong>4</strong></td>
+                  <td>Semua (<em>Any</em>)</td>
+                  <td>Server Sekolah</td>
+                  <td><code>23 (Telnet)</code></td>
+                  <td><span class="badge badge-danger">Block</span></td>
+                  <td>Diblokir karena pengiriman data tidak terenkripsi (rentan disadap).</td>
+                </tr>
+                <tr>
+                  <td><strong>5</strong></td>
+                  <td>Semua (<em>Any</em>)</td>
+                  <td>Semua (<em>Any</em>)</td>
+                  <td>Lainnya</td>
+                  <td><span class="badge badge-danger">Block</span></td>
+                  <td>Prinsip <em>default deny</em>: semua trafik yang tidak diizinkan otomatis ditolak.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Mitos vs. Fakta (Modul 3) -->
+        <div class="myth-fact-box">
+          <div class="myth-fact-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            Mitos vs. Fakta Keamanan Firewall (Modul 3)
+          </div>
+          <div class="myth-item">
+            <span class="myth-badge">MITOS</span>
+            <span style="color: #991b1b;"><em>"Semakin banyak port yang dibuka (Allow), semakin cepat dan bagus jaringan kita."</em></span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-badge">FAKTA</span>
+            <span style="color: #166534;">Justru sebaliknya. Setiap port yang terbuka adalah "pintu masuk" potensial bagi peretas. Prinsip terbaik firewall adalah <strong>default deny</strong>—tutup semua pintu, lalu buka hanya port yang benar-benar dibutuhkan.</span>
           </div>
         </div>
 

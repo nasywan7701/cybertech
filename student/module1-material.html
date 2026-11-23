@@ -386,7 +386,7 @@
                 </div>
               </div>
               <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">
-                <strong>Cara Kerja:</strong> Program malware independen yang memiliki kemampuan untuk <em>menggandakan diri secara otomatis</em> dan menyusup ke komputer lain melalui celah port jaringan yang terbuka, <strong>tanpa campur tangan pengguna</strong> sama sekali.
+                <strong>Cara Kerja:</strong> Program <span class="glossary-term" tabindex="0">malware<span class="glossary-tooltip"><strong>Malware:</strong> Singkatan dari <em>malicious software</em>, yaitu segala jenis program yang dibuat untuk merusak, menyusup, atau mencuri data (termasuk virus, worm, dan ransomware).</span></span> independen yang memiliki kemampuan untuk <em>menggandakan diri secara otomatis</em> dan menyusup ke komputer lain melalui celah port jaringan yang terbuka, <strong>tanpa campur tangan pengguna</strong> sama sekali.
               </p>
               <p style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0;">
                 <em>Dampak:</em> Menghabiskan lebar pita (bandwidth) jaringan lokal dan melumpuhkan komunikasi antar-komputer lab.
@@ -432,6 +432,73 @@
             </div>
           </div>
 
+          <!-- 1. Perbandingan Singkat: Virus vs. Worm -->
+          <div style="margin-top: 1.75rem; margin-bottom: 1.5rem;">
+            <h4 style="color: var(--color-primary); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path><path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"></path><circle cx="8" cy="12" r="2"></circle></svg>
+              Tabel Perbandingan Singkat: Virus vs. Worm
+            </h4>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 25%;">Aspek Perbandingan</th>
+                    <th style="width: 37.5%;">Virus Komputer</th>
+                    <th style="width: 37.5%;">Network Worm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Media Penyebaran</strong></td>
+                    <td>Menempel pada file atau program lain (<em>file inang</em>).</td>
+                    <td>Berdiri sendiri, menyebar langsung lewat celah jaringan.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Butuh Aksi Pengguna?</strong></td>
+                    <td><span class="badge badge-danger">Ya (Wajib)</span><br><small style="color: var(--color-text-muted);">Baru aktif jika file dibuka, dijalankan, atau dibagikan.</small></td>
+                    <td><span class="badge badge-warning">Tidak (Otomatis)</span><br><small style="color: var(--color-text-muted);">Bisa menggandakan diri dan menyebar otomatis tanpa diklik.</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kecepatan Menyebar</strong></td>
+                    <td>Sedang (tergantung aktivitas pengguna memindahkan file).</td>
+                    <td>Sangat cepat (bisa melumpuhkan satu lab komputer dalam hitungan menit).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. Bedah Ciri-Ciri Phishing (Visual Interaktif) -->
+          <div style="margin-top: 1.75rem; margin-bottom: 1.5rem;">
+            <h4 style="color: var(--color-primary); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Bedah Visual: 3 Ciri Utama Rekayasa Sosial (Phishing)
+            </h4>
+            <div class="phishing-preview-box">
+              <div class="phishing-header">
+                <div class="phishing-header-row">
+                  <strong style="color: #475569;">Pengirim:</strong>
+                  <code style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: #1e293b;">admin-sekolah@gmai1-verifikasi.com</code>
+                  <span class="phishing-badge-warning">⚠️ Ciri 1: Alamat pengirim aneh/typo, angka '1' menggantikan huruf 'l'</span>
+                </div>
+                <div class="phishing-header-row">
+                  <strong style="color: #475569;">Subjek:</strong>
+                  <span style="color: #b91c1c; font-weight: 600;">[DARURAT] Akun E-Learning Anda Akan Dihapus dalam 2 Jam!</span>
+                  <span class="phishing-badge-warning">⚠️ Ciri 2: Kalimat mengancam dan mendesak agar korban panik</span>
+                </div>
+              </div>
+              <div class="phishing-body">
+                <p style="margin: 0 0 0.75rem 0;">
+                  Halo Siswa, kami mendeteksi aktivitas mencurigakan pada akun Anda. Segera masukkan username dan password Anda melalui tautan verifikasi berikut:
+                </p>
+                <div style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 0.65rem 0.85rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <span style="color: #2563eb; text-decoration: underline; font-family: monospace;">http://bit.ly/verifikasi-akun-cepat</span>
+                  <span class="phishing-badge-warning">⚠️ Ciri 3: Tautan disingkat/bukan domain resmi sekolah dan meminta kata sandi langsung</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Kotak Catatan Semantik Kuning -->
           <div class="note-box">
             <div class="note-box-title">
@@ -443,16 +510,43 @@
             </div>
           </div>
 
+          <!-- 3. Kotak Pengayaan: Tahukah Kamu? (Ransomware) -->
+          <div class="enrichment-box">
+            <div class="enrichment-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              Tahukah Kamu? Evolusi Malware Modern: Ransomware
+            </div>
+            <p style="margin: 0; font-size: 0.92rem; line-height: 1.6; color: #134e4a;">
+              Selain virus dan worm, saat ini ada ancaman bernama <strong>Ransomware</strong>. <span class="glossary-term" tabindex="0">Malware<span class="glossary-tooltip"><strong>Malware:</strong> Singkatan dari <em>malicious software</em>, yaitu segala jenis program yang dibuat untuk merusak, menyusup, atau mencuri data (termasuk virus, worm, dan ransomware).</span></span> ini tidak sekadar merusak file, tetapi <strong>mengunci (<span class="glossary-term" tabindex="0">mengenkripsi<span class="glossary-tooltip"><strong>Enkripsi:</strong> Proses mengacak data asli menjadi kode rahasia agar tidak bisa dibaca oleh pihak yang tidak memiliki kuncinya.</span></span>)</strong> seluruh data di komputer atau server, lalu menampilkan layar berisi permintaan uang tebusan agar data bisa dibuka kembali. Inilah alasan mengapa mencadangkan data (<em>backup</em>) secara rutin sangat penting.
+            </p>
+          </div>
+
           <h3>C. Prinsip Dasar Pencegahan Ancaman Jaringan</h3>
           <p>
             Upaya pencegahan yang direkomendasikan pada laboratorium jaringan komputer SMK Negeri 1 Takalar meliputi:
           </p>
           <ol>
-            <li>Memasang perangkat lunak Antivirus terverifikasi pada setiap unit komputer klien dan memperbarui database virus secara berkala.</li>
+            <li>Memasang perangkat lunak Antivirus terverifikasi pada setiap unit komputer klien dan memperbarui database <span class="glossary-term" tabindex="0">signature<span class="glossary-tooltip"><strong>Signature:</strong> Pola kode unik atau "sidik jari" milik malware tertentu yang disimpan di database antivirus untuk mendeteksi ancaman.</span></span> secara berkala.</li>
             <li>Mengonfigurasi firewall untuk menutup seluruh port layanan yang tidak digunakan (<em>default deny</em>).</li>
             <li>Edukasi siswa agar waspada terhadap lampiran email mencurigakan serta tidak mengunduh perangkat lunak bajakan dari sumber tak resmi.</li>
             <li>Menerapkan segmentasi jaringan virtual (VLAN) untuk membatasi ruang lingkup penyebaran worm antarkelas.</li>
           </ol>
+
+          <!-- 4. Mitos vs. Fakta (Modul 1) -->
+          <div class="myth-fact-box">
+            <div class="myth-fact-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+              Mitos vs. Fakta Keamanan Jaringan (Modul 1)
+            </div>
+            <div class="myth-item">
+              <span class="myth-badge">MITOS</span>
+              <span style="color: #991b1b;"><em>"Kalau internet dimatikan, komputer pasti aman dari virus."</em></span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-badge">FAKTA</span>
+              <span style="color: #166534;">Virus tetap bisa masuk secara <em>offline</em> melalui <em>flashdisk</em> atau <em>hard disk</em> eksternal yang membawa file terinfeksi saat file tersebut dijalankan.</span>
+            </div>
+          </div>
 
           <div id="materiConfirmBox1" style="margin-top: 1.75rem; padding: 1.15rem 1.25rem; border-radius: var(--radius-md); background: #f8fafc; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
             <div>
