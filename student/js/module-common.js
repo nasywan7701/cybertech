@@ -244,7 +244,7 @@ window.ModuleHelper = {
     const resume = this.getResumeInfo(moduleId);
     if (resume.isCompleted || resume.isNew) return;
 
-    const container = document.querySelector('.app-main .container, .app-main');
+    const container = document.querySelector('.app-main .app-content, .app-main .container, .app-main');
     if (!container || document.getElementById('reviewModeBanner')) return;
 
     const banner = document.createElement('div');
@@ -263,8 +263,12 @@ window.ModuleHelper = {
       </a>
     `;
 
-    const firstCard = container.querySelector('.card, .material-panel') || container.firstChild;
-    container.insertBefore(banner, firstCard);
+    const firstCard = container.querySelector('.material-panel, .activity-card, .card');
+    if (firstCard && firstCard.parentNode) {
+      firstCard.parentNode.insertBefore(banner, firstCard);
+    } else {
+      container.prepend(banner);
+    }
   },
 
   /**
