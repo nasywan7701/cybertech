@@ -252,7 +252,9 @@ window.ModuleHelper = {
     banner.style.cssText = 'background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #2563eb; border-radius: var(--radius-md, 8px); padding: 0.85rem 1.25rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05));';
     banner.innerHTML = `
       <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <span style="font-size: 1.25rem;">📖</span>
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: #dbeafe; color: #2563eb; flex-shrink: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        </span>
         <div>
           <strong style="color: #1e40af; font-size: 0.92rem;">Mode Peninjauan Materi</strong>
           <div style="font-size: 0.82rem; color: #1e3a8a;">Anda sedang membaca kembali tahap ini. Tahap aktif progres Anda saat ini adalah: <strong>${resume.label}</strong>.</div>
